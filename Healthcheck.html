@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Food Nutrition API</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+    }
+    label {
+      font-weight: bold;
+    }
+    select, input, button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 6px;
+      background: #eef6ee;
+      border: 1px solid #bcdcbc;
+    }
+    .result h3 {
+      margin: 0 0 10px;
+      color: #444;
+    }
+    .result p {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Food Nutrition & Macro Checker</h1>
+  <div class="container">
+    <label for="food">Select Food Item:</label>
+    <select id="food">
+      <option value="Milk">Milk</option>
+      <option value="Curd">Curd</option>
+      <option value="Chapati">Chapati</option>
+      <option value="Dhal makhni">Dhal Makhni</option>
+      <option value="Idli">Idli</option>
+      <option value="Sambhar">Sambhar</option>
+      <option value="Upma">Upma</option>
+      <option value="Masoor Dal">Masoor Dal</option>
+      <option value="Jeera Rice">Jeera Rice</option>
+      <option value="Peas Khichdi">Peas Khichdi</option>
+      <option value="Cucumber salad">Cucumber Salad</option>
+      <option value="Lemon coriander soup">Lemon Coriander Soup</option>
+      <option value="Red pumpkin veg">Red Pumpkin Veg</option>
+      <option value="Cauliflower peas palak veg">Cauliflower Peas + Palak Veg</option>
+      <option value="Padwal veg">Padwal Veg</option>
+      <option value="Mexican rice">Mexican Rice</option>
+      <option value="Tea">Tea</option>
+      <option value="Biscuits">Biscuits</option>
+      <option value="Raita">Raita</option>
+      <option value="Mint curd">Mint Curd</option>
+      <option value="Tea + Kurmura">Tea + Kurmura</option>
+    </select>
+
+    <label for="amount">Enter Amount (grams):</label>
+    <input type="number" id="amount" placeholder="e.g. 100">
+
+    <button onclick="checkNutrition()">Check Nutrition</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    // Mock nutrition data per 100g (approximate values)
+    const foodData = {
+      "Milk": { calories: 42, protein: 3.4, carbs: 5, fat: 1 },
+      "Curd": { calories: 98, protein: 11, carbs: 4, fat: 5 },
+      "Chapati": { calories: 120, protein: 3, carbs: 20, fat: 2 },
+      "Dhal makhni": { calories: 130, protein: 9, carbs: 18, fat: 4 },
+      "Idli": { calories: 58, protein: 2, carbs: 12, fat: 0.5 },
+      "Sambhar": { calories: 100, protein: 5, carbs: 15, fat: 2 },
+      "Upma": { calories: 110, protein: 3, carbs: 18, fat: 3 },
+      "Masoor Dal": { calories: 116, protein: 9, carbs: 20, fat: 0.8 },
+      "Jeera Rice": { calories: 150, protein: 3, carbs: 28, fat: 2 },
+      "Peas Khichdi": { calories: 140, protein: 4, carbs: 25, fat: 3 },
+      "Cucumber salad": { calories: 12, protein: 0.6, carbs: 3, fat: 0.1 },
+      "Lemon coriander soup": { calories: 35, protein: 1, carbs: 7, fat: 0.2 },
+      "Red pumpkin veg": { calories: 26, protein: 1, carbs: 7, fat: 0.1 },
+      "Cauliflower peas palak veg": { calories: 50, protein: 3, carbs: 9, fat: 1 },
+      "Padwal veg": { calories: 45, protein: 2, carbs: 8, fat: 1 },
+      "Mexican rice": { calories: 130, protein: 3, carbs: 25, fat: 3 },
+      "Tea": { calories: 30, protein: 1, carbs: 5, fat: 1 },
+      "Biscuits": { calories: 450, protein: 6, carbs: 70, fat: 15 },
+      "Raita": { calories: 60, protein: 3, carbs: 5, fat: 2 },
+      "Mint curd": { calories: 80, protein: 4, carbs: 6, fat: 4 },
+      "Tea + Kurmura": { calories: 50, protein: 1, carbs: 11, fat: 0.5 }
+    };
+
+    function checkNutrition() {
+      const food = document.getElementById("food").value;
+      const amount = parseFloat(document.getElementById("amount").value);
+
+      if (!amount || amount <= 0) {
+        document.getElementById("result").innerHTML = "<b>Please enter a valid amount.</b>";
+        return;
+      }
+
+      const nutrition = foodData[food];
+      const calories = (nutrition.calories * amount) / 100;
+      const protein = (nutrition.protein * amount) / 100;
+      const carbs = (nutrition.carbs * amount) / 100;
+      const fat = (nutrition.fat * amount) / 100;
+
+      document.getElementById("result").innerHTML = `
+        <h3>${food} (${amount} g)</h3>
+        <p><b>Calories:</b> ${calories.toFixed(2)} kcal</p>
+        <p><b>Protein:</b> ${protein.toFixed(2)} g</p>
+        <p><b>Carbs:</b> ${carbs.toFixed(2)} g</p>
+        <p><b>Fat:</b> ${fat.toFixed(2)} g</p>
+      `;
+    }
+  </script>
+</body>
+</html>
